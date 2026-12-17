@@ -1,1 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Audios - Pablo Santos</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Arial}
+body{background:#0f0f0f;color:#fff;padding:16px;margin:0;max-width:600px;margin:auto}
+h1{font-size:20px;margin:0}
+p{color:#aaa;font-size:13px;line-height:1.4}
+.card{background:#1c1c1c;border-radius:14px;padding:14px;margin-top:12px}
+.part{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px}
+.part b{font-size:15px}
+.part span{color:#aaa;font-size:12px}
+audio{width:100%;margin-top:8px}
+a.btn{display:block;text-align:center;background:#0095f6;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:8px}
+a.btn.green{background:#22c55e}
+</style>
+</head>
+<body>
+<h1>🎙️ Audios - Pablo Santos</h1>
+<p>Escuchalos acá mismo, sin descargar. Pasale esta dirección a quien quieras.</p>
+
+<div id="lista"></div>
+
+<script>
+// ACÁ ES DONDE AGREGÁS TUS AUDIOS - SOLO CAMBIÁS EL NOMBRE
+const AUDIOS = [
+  { titulo: "Parte 1 - Pablo Santos - Darío", archivo: "audios/Parte1.wav", desc: "Parte 1 de 5" },
+  { titulo: "Parte 2 - Pablo Santos - Darío", archivo: "audios/Parte2.wav", desc: "Parte 2 de 5" },
+  { titulo: "Parte 3 - Pablo Santos - Darío", archivo: "audios/Parte3.wav", desc: "Parte 3 de 5" },
+  { titulo: "Parte 4 - Pablo Santos - Darío", archivo: "audios/Parte4.wav", desc: "Parte 4 de 5" },
+  { titulo: "Parte 5 - Pablo Santos - Darío", archivo: "audios/Parte5.wav", desc: "Parte 5 de 5" },
+];
+
+const lista = document.getElementById('lista');
+AUDIOS.forEach((a, i) => {
+  const div = document.createElement('div');
+  div.className = 'part';
+  div.innerHTML = `<b>${i+1}. ${a.titulo}</b><br><span>${a.desc}</span><br><audio controls preload="none" src="${a.archivo}"></audio><br><a class="btn green" href="${a.archivo}" download>⬇ Descargar</a>`;
+  lista.appendChild(div);
+});
+</script>
+</body>
+</html>
 
