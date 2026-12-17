@@ -3,90 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Editor Limpio - Pablo</title>
+<title>Audios - Pablo Santos</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui,Arial}
-body{background:#0f0f0f;color:#fff;margin:0;padding:16px;max-width:600px;margin:auto}
-h1{font-size:22px;text-align:center}
-p{color:#aaa;font-size:13px;text-align:center}
-.card{background:#1c1c1c;border-radius:18px;padding:16px;margin-top:16px;border:1px solid #333}
-input[type=file]{width:100%;padding:14px;background:#111;color:#fff;border:1px dashed #555;border-radius:12px}
-#foto{width:100%;border-radius:14px;margin-top:12px;display:none;background:#000;max-height:420px;object-fit:contain;transition:.3s}
-input[type=text]{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff}
-button{width:100%;padding:14px;border:0;border-radius:12px;background:#0095f6;color:#fff;font-weight:800;font-size:16px;margin-top:10px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chips span{background:#2a2a2a;padding:8px 12px;border-radius:20px;font-size:12px}
-#mensaje{font-size:13px;color:#7dd3fc;text-align:center;margin-top:10px;min-height:18px}
-label{font-size:12px;color:#888}
-input[type=range]{width:100%}
-a{display:block;text-align:center;margin-top:12px;color:#7dd3fc;font-weight:700;text-decoration:none}
+body{background:#0f0f0f;color:#fff;padding:16px;margin:0;max-width:600px;margin:auto}
+h1{font-size:20px;margin:0;text-align:center}
+p{color:#aaa;font-size:13px;line-height:1.4;text-align:center}
+.card{background:#1c1c1c;border-radius:16px;padding:20px;margin-top:20px;text-align:center}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #333;background:#111;color:#fff;font-size:16px;text-align:center;margin-top:10px}
+button{width:100%;padding:14px;border-radius:10px;border:0;background:#0095f6;color:#fff;font-weight:800;font-size:16px;margin-top:10px}
+.part{background:#111;border:1px solid #333;border-radius:12px;padding:12px;margin-top:10px;text-align:left}
+.part b{font-size:15px}
+.part span{color:#aaa;font-size:12px}
+audio{width:100%;margin-top:8px}
+#error{color:#ff5252;font-size:13px;margin-top:10px;display:none}
+#contenido{display:none}
 </style>
 </head>
 <body>
 
-<h1>📸 Editor Limpio</h1>
-<p>Subí una foto y escribí la orden. Solo filtros sanos.</p>
-
-<div class="card">
-<input type="file" id="subir" accept="image/*">
-<img id="foto" alt="Tu foto">
+<div id="clave-box" class="card">
+<h1>🔒 Solo para Darío</h1>
+<p>Esta página es privada.<br>Ingresá la clave para escuchar los audios.</p>
+<input type="password" id="clave" placeholder="Escribí la clave acá">
+<button onclick="entrar()">Entrar</button>
+<p id="error">Clave incorrecta, intentá de nuevo.</p>
 </div>
 
-<div class="card">
-<label>Escribí tu orden:</label>
-<input type="text" id="orden" placeholder="Ej: blanco y negro, sepia, dibujo, difuminar...">
-<button onclick="ejecutar()">▶ Ejecutar orden</button>
-<div id="mensaje">Probá: blanco y negro - sepia - dibujo - difuminar - más brillo - más oscuro - girar</div>
-<div class="chips">
-<span onclick="rapido('blanco y negro')">Blanco y negro</span>
-<span onclick="rapido('sepia')">Sepia</span>
-<span onclick="rapido('dibujo')">Dibujo</span>
-<span onclick="rapido('difuminar')">Difuminar</span>
-<span onclick="rapido('original')">Original</span>
-</div>
-</div>
-
-<div class="card">
-<label>Transparencia de toda la foto</label>
-<input type="range" id="trans" min="20" max="100" value="100">
-<a id="descargar" href="#" download="foto-editada.png">⬇ Descargar foto</a>
+<div id="contenido">
+<h1>🎙️ Audios - Pablo Santos</h1>
+<p>Para vos, Darío. Escuchalos acá.</p>
+<div id="lista"></div>
 </div>
 
 <script>
-const subir=document.getElementById('subir');
-const foto=document.getElementById('foto');
-const orden=document.getElementById('orden');
-const mensaje=document.getElementById('mensaje');
-const trans=document.getElementById('trans');
-const descargar=document.getElementById('descargar');
-let filtro='none';
+// ACÁ CAMBIÁS LA CLAVE SI QUERÉS OTRA
+const CLAVE_CORRECTA = "dario123";
 
-subir.addEventListener('change',e=>{
-  const f=e.target.files[0];
-  if(!f) return;
-  const url=URL.createObjectURL(f);
-  foto.src=url; foto.style.display='block';
-  descargar.href=url;
-  mensaje.textContent='Foto cargada. Escribí tu orden.';
-});
-trans.addEventListener('input',()=>{ foto.style.opacity=trans.value/100; });
-function rapido(t){ orden.value=t; ejecutar(); }
-function ejecutar(){
-  const o=orden.value.toLowerCase();
-  if(!foto.src){ mensaje.textContent='Primero subí una foto.'; return; }
-  if(o.includes('original')){ filtro='none'; foto.style.opacity=1; trans.value=100; mensaje.textContent='Listo, original.'; }
-  else if(o.includes('blanco')||o.includes('negro')){ filtro='grayscale(100%)'; mensaje.textContent='Listo, blanco y negro.'; }
-  else if(o.includes('sepia')){ filtro='sepia(100%)'; mensaje.textContent='Listo, sepia.'; }
-  else if(o.includes('difumin')||o.includes('borroso')){ filtro='blur(5px)'; mensaje.textContent='Listo, difuminada.'; }
-  else if(o.includes('brillo')){ filtro='brightness(140%)'; mensaje.textContent='Listo, más brillo.'; }
-  else if(o.includes('oscuro')){ filtro='brightness(60%)'; mensaje.textContent='Listo, más oscura.'; }
-  else if(o.includes('dibujo')){ filtro='contrast(130%) saturate(170%)'; mensaje.textContent='Listo, estilo dibujo.'; }
-  else if(o.includes('girar')){ foto.style.transform='rotate(90deg)'; mensaje.textContent='Listo, girada.'; return; }
-  else if(o.includes('transparente')||o.includes('transparentar')){ foto.style.opacity=0.5; trans.value=50; mensaje.textContent='Listo, toda la foto al 50% de transparencia.'; return; }
-  else{ mensaje.textContent='Esa orden no la tengo. Probá: blanco y negro, sepia, dibujo, difuminar.'; return; }
-  foto.style.transform='none';
-  foto.style.filter=filtro;
+function entrar(){
+  const v = document.getElementById('clave').value;
+  if(v === CLAVE_CORRECTA){
+    document.getElementById('clave-box').style.display = 'none';
+    document.getElementById('contenido').style.display = 'block';
+  } else {
+    document.getElementById('error').style.display = 'block';
+  }
 }
+
+// ACÁ VAN TUS AUDIOS - SUBILOS AL REPO CON ESTOS NOMBRES
+const AUDIOS = [
+  { titulo: "Parte 1 - Pablo Santos - Darío", archivo: "Parte1.mp3", desc: "Parte 1 de 5" },
+  { titulo: "Parte 2 - Pablo Santos - Darío", archivo: "Parte2.mp3", desc: "Parte 2 de 5" },
+  { titulo: "Parte 3 - Pablo Santos - Darío", archivo: "Parte3.mp3", desc: "Parte 3 de 5" },
+  { titulo: "Parte 4 - Pablo Santos - Darío", archivo: "Parte4.mp3", desc: "Parte 4 de 5" },
+  { titulo: "Parte 5 - Pablo Santos - Darío", archivo: "Parte5.mp3", desc: "Parte 5 de 5" },
+];
+
+const lista = document.getElementById('lista');
+AUDIOS.forEach((a, i) => {
+  const div = document.createElement('div');
+  div.className = 'part';
+  div.innerHTML = `<b>${i+1}. ${a.titulo}</b><br><span>${a.desc}</span><br><audio controls preload="none" src="${a.archivo}"></audio>`;
+  lista.appendChild(div);
+});
 </script>
 </body>
 </html>
